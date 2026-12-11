@@ -107,10 +107,16 @@ export interface Scorecard {
   riskFlags: RiskFlag[];
 }
 
+export interface ScoreChange {
+  key: string;
+  level: number;
+  /** 该维度的独立调整原因，必填 */
+  reason: string;
+}
+
 export interface RecalculateRequest {
   leadId: string;
-  changes: { key: string; level: number }[];
-  reason: string;
+  changes: ScoreChange[];
 }
 
 export interface ScoreRecalculation {

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, Button, Select, Tag, Textarea, Tooltip } from 'tdesign-react';
+import { Alert, Button, Input, Select, Tag, Tooltip } from 'tdesign-react';
 import { formatScoreDelta } from './format';
 import { GRADE_META, LEVEL_LABEL, gradeFromScore, weightedScore } from './grade';
 import { GradeBadge } from './GradeBadge';
@@ -31,7 +31,7 @@ export function ScorecardCard({ leadId, api }: ScorecardCardProps) {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
   const [draftLevels, setDraftLevels] = useState<Record<string, number>>({});
-  const [reason, setReason] = useState('');
+  const [draftReasons, setDraftReasons] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [recalc, setRecalc] = useState<ScoreRecalculation | null>(null);
@@ -62,34 +62,40 @@ export function ScorecardCard({ leadId, api }: ScorecardCardProps) {
     if (!card) return [];
     return card.dimensions
       .filter((dimension) => (draftLevels[dimension.key] ?? dimension.level) !== dimension.level)
-      .map((dimension) => ({ key: dimension.key, level: draftLevels[dimension.key] ?? dimension.level }));
-  }, [card, draftLevels]);
+      .map((dimension) => ({
+        key: dimension.key,
+        level: draftLevels[dimension.key] ?? dimension.level,
+        reason: (draftReasons[dimension.key] ?? '').trim(),
+      }));
+  }, [card, draftLevels, draftReasons]);
+
+  // 逐维原因：至少要改动一维，且每个改动维度都必须有非空原因
+  const canSave = changedDimensions.length > 0 && changedDimensions.every((change) => change.reason.length > 0);
 
   const enterEditMode = () => {
     if (!card) return;
     const next: Record<string, number> = {};
     for (const dimension of card.dimensions) next[dimension.key] = dimension.level;
     setDraftLevels(next);
-    setReason('');
+    setDraftReasons({});
     setSaveError(null);
     setEditing(true);
   };
 
   const cancelEdit = () => {
     setEditing(false);
-    setReason('');
+    setDraftReasons({});
     setSaveError(null);
   };
 
   const saveEdits = async () => {
-    if (!card || reason.trim().length === 0) return;
+    if (!card || !canSave) return;
     setSaving(true);
     setSaveError(null);
     try {
       const result = await api.recalculateScore({
         leadId,
-        changes: changedDimensions,
-        reason: reason.trim(),
+        changes: changedDimensions.map((change) => ({ ...change })),
       });
       setRecalc(result);
       setCard((prev) =>
@@ -104,7 +110,7 @@ export function ScorecardCard({ leadId, api }: ScorecardCardProps) {
           : prev,
       );
       setEditing(false);
-      setReason('');
+      setDraftReasons({});
     } catch (error: unknown) {
       setSaveError(error instanceof Error ? error.message : '保存失败，请稍后重试');
     } finally {
@@ -212,30 +218,34 @@ export function ScorecardCard({ leadId, api }: ScorecardCardProps) {
                   <span>{dimension.name}</span>
                   <span className="ai-muted">权重 {Math.round(dimension.weight * 100)}%</span>
                 </div>
-                <Select
-                  size="small"
-                  value={draftLevels[dimension.key] ?? dimension.level}
-                  options={LEVEL_OPTIONS}
-                  aria-label={`${dimension.name}等级`}
-                  onChange={(value) =>
-                    setDraftLevels((prev) => ({ ...prev, [dimension.key]: Number(value) }))
-                  }
-                  data-testid={`level-select-${dimension.key}`}
-                />
+                <div className="grade-editor__controls">
+                  <div className="grade-editor__select" data-testid={`level-select-${dimension.key}`}>
+                    <Select
+                      size="small"
+                      value={draftLevels[dimension.key] ?? dimension.level}
+                      options={LEVEL_OPTIONS}
+                      aria-label={`${dimension.name}等级`}
+                      onChange={(value) =>
+                        setDraftLevels((prev) => ({ ...prev, [dimension.key]: Number(value) }))
+                      }
+                    />
+                  </div>
+                  <Input
+                    size="small"
+                    value={draftReasons[dimension.key] ?? ''}
+                    placeholder="改动原因（必填）"
+                    maxlength={120}
+                    aria-label={`${dimension.name}调整原因`}
+                    onChange={(value) =>
+                      setDraftReasons((prev) => ({ ...prev, [dimension.key]: String(value) }))
+                    }
+                    data-testid={`reason-${dimension.key}`}
+                  />
+                </div>
               </li>
             ))}
           </ul>
-          <label className="grade-editor__reason">
-            <span className="grade-editor__reason-label">调整原因（必填）</span>
-            <span className="ai-muted">保存后写入评分审计日志，含操作人与时间</span>
-          </label>
-          <Textarea
-            value={reason}
-            aria-label="调整原因（必填）"
-            maxlength={200}
-            onChange={(value) => setReason(String(value))}
-            data-testid="recalc-reason"
-          />
+          <p className="ai-muted grade-editor__hint">每个改动的维度都要填写自己的原因；原因会随该维一起写入评分审计日志。</p>
           {saveError && <Alert theme="error" title="保存失败" message={saveError} />}
           <div className="grade-editor__actions">
             <Button tag="button" size="small" onClick={cancelEdit} data-testid="cancel-grade">
@@ -244,7 +254,7 @@ export function ScorecardCard({ leadId, api }: ScorecardCardProps) {
             <Button tag="button"
               size="small"
               theme="primary"
-              disabled={reason.trim().length === 0}
+              disabled={!canSave}
               loading={saving}
               onClick={saveEdits}
               data-testid="save-grade"
@@ -253,7 +263,7 @@ export function ScorecardCard({ leadId, api }: ScorecardCardProps) {
             </Button>
           </div>
           <p className="ai-muted" data-testid="reason-required-hint">
-            未填写原因时「保存并重算」保持不可点。
+            未改动维度，或任一改动维度未填原因时，「保存并重算」保持不可点。
           </p>
         </div>
       ) : (

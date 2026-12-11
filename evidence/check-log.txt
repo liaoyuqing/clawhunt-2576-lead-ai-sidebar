@@ -1,6 +1,11 @@
-# 命令: python scripts/check_screenshots.py
+# 命令: python scripts/check_screenshots.py（npm run check:shots）
 # 目录: 仓库根目录
-# 时间: 2026-12-12 00:55 (UTC+8)
+# 时间: 2026-12-12 03:50 (UTC+8)
+# 说明：原始输出中的本机工作目录已替换为 <repo>，其余为原样输出
+
+
+> clawhunt-2576-lead-ai-sidebar@1.0.0 check:shots
+> python scripts/check_screenshots.py
 
 [PASS] 处理中/整页: 2880x3524 774173 bytes, distinct=256, idat=30450884
 [PASS] 处理中/侧栏特写: 800x3178 377912 bytes, distinct=256, idat=7630378
@@ -10,7 +15,7 @@
 [PASS] 失败/侧栏特写: 800x3192 377787 bytes, distinct=256, idat=7663992
 [PASS] 部分来源缺失/整页: 2880x4258 901879 bytes, distinct=256, idat=36793378
 [PASS] 部分来源缺失/侧栏特写: 800x3914 491439 bytes, distinct=256, idat=9397514
-报告: evidence/screenshot-check.json
-日志: docs/checks/ac-states.log
+报告: evidence\screenshot-check.json
+日志: docs\checks\ac-states.log
 
-EXIT=0
+# EXIT=0
