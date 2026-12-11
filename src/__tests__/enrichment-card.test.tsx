@@ -6,7 +6,7 @@ import { createMockApi } from '../features/lead-ai/mock/mockApi';
 
 function renderCard(scenario: 'success' | 'partial_missing_sources') {
   return render(
-    <EnrichmentCard leadId="LEAD-2026-0187" api={createMockApi(scenario, { delayMs: 0 })} />,
+    <EnrichmentCard leadId="7c9f2a54-1b3e-4d68-9a07-5e2f8b1c3d44" api={createMockApi(scenario, { delayMs: 0 })} />,
   );
 }
 

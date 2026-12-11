@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { LeadDetailPage } from './pages/LeadDetailPage';
 import type { ScenarioKey } from './features/lead-ai/types';
 
-const DEFAULT_LEAD_ID = 'LEAD-2026-0187';
+// 路由使用 UUID 主键；LEAD-2026-0187 是业务编号，只在页面展示
+const DEFAULT_LEAD_ID = '7c9f2a54-1b3e-4d68-9a07-5e2f8b1c3d44';
 const SCENARIOS: ScenarioKey[] = ['processing', 'success', 'failure', 'partial_missing_sources'];
 
 interface RouteState {

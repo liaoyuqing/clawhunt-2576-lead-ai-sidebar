@@ -15,7 +15,8 @@ const SCENARIOS = [
   { key: 'partial_missing_sources', label: '部分来源缺失', file: 'state-4-partial-missing-sources.png', detail: 'sidebar-4-partial-missing-sources.png', marker: 'enrich-missing-sources' },
 ];
 
-const LEAD_ID = 'LEAD-2026-0187';
+// 路由用 UUID 主键；LEAD-2026-0187 是界面上展示的业务编号
+const LEAD_ID = '7c9f2a54-1b3e-4d68-9a07-5e2f8b1c3d44';
 const DISCLAIMER = 'AI 生成内容，确认后才生效，不会自动对外发送';
 
 function parseArgs(argv) {

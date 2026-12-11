@@ -6,7 +6,7 @@
 - **线索初判**：分数 + 分档徽标（A 绿 / B 蓝 / C 橙 / D 灰）、评分卡版本、六维条形图（每维 level 与证据气泡）、missing_info 一键转待办、risk_flags 标签；「修改等级」进入编辑态，六维各自可改 level 并各填自己的原因（逐维校验），保存后展示接口重算分数。
 - 侧栏顶部常驻提示：AI 生成内容，确认后才生效，不会自动对外发送。
 
-演示数据全部为虚构企业（星澜智造科技（苏州）有限公司），不含真实个人信息或企业信息。
+演示数据全部为虚构企业（星澜智造科技（苏州）有限公司），不含真实个人信息或企业信息。线索实体主键统一 UUID（演示值 7c9f2a54-1b3e-4d68-9a07-5e2f8b1c3d44），LEAD-2026-0187 是业务编号（仅展示用），与订单《统一技术约定》的主键约定一致。
 
 ## 技术栈
 
@@ -48,7 +48,7 @@ npx playwright install chromium   # 仅首次需要
 npm run test:visual               # playwright test，启动本地静态服务器并跑 8 条断言
 ```
 
-演示页路由：/workbench/leads/LEAD-2026-0187?state=success。?state 支持 processing、success、failure、partial_missing_sources 四种取值，切换场景也会写回地址栏。
+演示页路由：/workbench/leads/7c9f2a54-1b3e-4d68-9a07-5e2f8b1c3d44?state=success（UUID 主键；页面上展示业务编号 LEAD-2026-0187）。?state 支持 processing、success、failure、partial_missing_sources 四种取值，切换场景也会写回地址栏。
 
 ## 测试与校验
 

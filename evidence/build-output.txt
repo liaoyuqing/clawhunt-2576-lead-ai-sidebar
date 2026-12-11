@@ -1,6 +1,6 @@
 # 命令: npm run build
 # 目录: 仓库根目录
-# 时间: 2026-12-12 03:50 (UTC+8)
+# 时间: 2026-12-12 04:31 (UTC+8)
 # 说明：原始输出中的本机工作目录已替换为 <repo>，其余为原样输出
 
 
@@ -14,7 +14,7 @@ rendering chunks...
 computing gzip size...
 dist/index.html                   0.41 kB │ gzip:   0.34 kB
 dist/assets/index-DChERHSH.css  140.06 kB │ gzip:  16.38 kB
-dist/assets/index-BDTpl_M8.js   407.61 kB │ gzip: 129.74 kB
-✓ built in 8m 14s
+dist/assets/index-ChMoGJYm.js   407.78 kB │ gzip: 129.83 kB
+✓ built in 9m 6s
 
 # EXIT=0

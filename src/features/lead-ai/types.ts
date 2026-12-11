@@ -1,5 +1,26 @@
 export type ScenarioKey = 'processing' | 'success' | 'failure' | 'partial_missing_sources';
 
+/**
+ * 线索实体：主键与业务编号分离。
+ * id 为 UUID 主键，路由 /workbench/leads/:id 与 LeadAiApi 的 leadId 入参都用它；
+ * code 为业务编号，仅用于界面展示与沟通，不作主键。
+ */
+export interface LeadProfile {
+  /** UUID 主键 */
+  id: string;
+  /** 业务编号（展示用），例如 LEAD-2026-0187 */
+  code: string;
+  name: string;
+  shortName: string;
+  industry: string;
+  city: string;
+  channel: string;
+  owner: string;
+  phone: string;
+  lastFollowUp: string;
+  note: string;
+}
+
 export type EnrichmentStatus = 'idle' | 'running' | 'succeeded' | 'failed';
 
 export type SourceKind = 'snippet' | 'official_site';

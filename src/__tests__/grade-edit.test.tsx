@@ -7,7 +7,7 @@ import { createMockApi } from '../features/lead-ai/mock/mockApi';
 function renderSuccess() {
   return render(
     <LeadAiSidebar
-      leadId="LEAD-2026-0187"
+      leadId="7c9f2a54-1b3e-4d68-9a07-5e2f8b1c3d44"
       scenario="success"
       api={createMockApi('success', { delayMs: 0 })}
     />,

@@ -1,6 +1,7 @@
 import type {
   EnrichmentField,
   EnrichmentSnapshot,
+  LeadProfile,
   Scorecard,
   ScoreDimension,
   ScenarioKey,
@@ -11,7 +12,10 @@ import type {
  * 用于在没有客户环境与账号的情况下跑通交互与回归测试。
  */
 export const DEMO_LEAD = {
-  id: 'LEAD-2026-0187',
+  /** UUID 主键：路由与接口入参使用，界面不直接展示 */
+  id: '7c9f2a54-1b3e-4d68-9a07-5e2f8b1c3d44',
+  /** 业务编号：界面展示用，与《统一技术约定》的主键/编号分离一致 */
+  code: 'LEAD-2026-0187',
   name: '星澜智造科技（苏州）有限公司',
   shortName: '星澜智造',
   industry: '智能装备制造',
@@ -21,7 +25,15 @@ export const DEMO_LEAD = {
   phone: '0512-6688 1200',
   lastFollowUp: '2026-12-09 10:20',
   note: '演示数据：仅用于 AI 初判侧栏的交互与截图。',
-} as const;
+} as const satisfies LeadProfile;
+
+/** 演示库中的线索集合；按 UUID 主键查询 */
+export const DEMO_LEADS: LeadProfile[] = [DEMO_LEAD];
+
+/** 按 UUID 主键查线索；找不到时返回 undefined */
+export function findLeadProfile(leadId: string): LeadProfile | undefined {
+  return DEMO_LEADS.find((lead) => lead.id === leadId);
+}
 
 const SOURCE_GONGSHANG = {
   label: '国家企业信用信息公示系统（演示数据）',

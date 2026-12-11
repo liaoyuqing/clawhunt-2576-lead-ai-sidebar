@@ -18,7 +18,7 @@ const STATE_MARKER: Record<ScenarioKey, string> = {
 function renderSidebar(scenario: ScenarioKey) {
   return render(
     <LeadAiSidebar
-      leadId="LEAD-2026-0187"
+      leadId="7c9f2a54-1b3e-4d68-9a07-5e2f8b1c3d44"
       scenario={scenario}
       api={createMockApi(scenario, { delayMs: 0 })}
     />,

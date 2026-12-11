@@ -1,6 +1,6 @@
 import { Radio } from 'tdesign-react';
 import { LeadAiSidebar } from '../features/lead-ai/LeadAiSidebar';
-import { DEMO_LEAD } from '../features/lead-ai/mock/fixtures';
+import { DEMO_LEAD, findLeadProfile } from '../features/lead-ai/mock/fixtures';
 import type { ScenarioKey } from '../features/lead-ai/types';
 import './lead-detail.css';
 
@@ -18,6 +18,8 @@ interface LeadDetailPageProps {
 }
 
 export function LeadDetailPage({ leadId, scenario, onScenarioChange }: LeadDetailPageProps) {
+  // 路由拿到的是 UUID 主键，界面展示业务编号；编号由 mock 侧按主键查得，不在组件里硬编码
+  const lead = findLeadProfile(leadId) ?? DEMO_LEAD;
   return (
     <div className="lead-page">
       <header className="lead-page__top">
@@ -32,7 +34,7 @@ export function LeadDetailPage({ leadId, scenario, onScenarioChange }: LeadDetai
         </div>
         <nav className="lead-page__crumb" aria-label="面包屑">
           线索管理 <span aria-hidden="true">/</span> <span>线索详情</span> <span aria-hidden="true">/</span>
-          <strong>{leadId}</strong>
+          <strong>{lead.code}</strong>
         </nav>
         <div className="lead-page__user">招商一组 · 周敏</div>
       </header>
@@ -66,7 +68,7 @@ export function LeadDetailPage({ leadId, scenario, onScenarioChange }: LeadDetai
             <dl className="lead-fields">
               <div>
                 <dt>线索编号</dt>
-                <dd>{leadId}</dd>
+                <dd>{lead.code}</dd>
               </div>
               <div>
                 <dt>所属行业</dt>

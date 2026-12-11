@@ -1,6 +1,6 @@
 # 命令: npx vitest run --reporter=verbose --pool=forks --maxWorkers=1 --minWorkers=1
 # 目录: 仓库根目录
-# 时间: 2026-12-12 03:50 (UTC+8)
+# 时间: 2026-12-12 04:31 (UTC+8)
 # 说明：原始输出中的本机工作目录已替换为 <repo>，其余为原样输出
 
 
@@ -15,21 +15,21 @@
  ✓ src/__tests__/sidebar-states.test.tsx > 四种状态的关键视图 > 失败：展示错误原因与重试按钮
  ✓ src/__tests__/sidebar-states.test.tsx > 四种状态的关键视图 > 成功：展示补全状态、表格与分档徽标
  ✓ src/__tests__/sidebar-states.test.tsx > 四种状态的关键视图 > 部分来源缺失：展示缺失来源提示，采纳后列出被跳过字段
- ✓ src/__tests__/grade-edit.test.tsx > AC2 逐维原因未填时保存按钮不可点 > 改一维未填该维原因：保存禁用，点击也不触发重算 709ms
- ✓ src/__tests__/grade-edit.test.tsx > AC2 逐维原因未填时保存按钮不可点 > 填上该维原因后启用，保存后显示接口重算分数与较调整前 992ms
- ✓ src/__tests__/grade-edit.test.tsx > AC2 逐维原因未填时保存按钮不可点 > 改两维只填一维原因：仍禁用；补齐第二维原因后启用 1284ms
- ✓ src/__tests__/grade-edit.test.tsx > AC2 逐维原因未填时保存按钮不可点 > 原因只有空格时仍禁用保存 492ms
- ✓ src/__tests__/grade-edit.test.tsx > AC2 逐维原因未填时保存按钮不可点 > 一维都没改时：只填原因也不可保存 463ms
+ ✓ src/__tests__/grade-edit.test.tsx > AC2 逐维原因未填时保存按钮不可点 > 改一维未填该维原因：保存禁用，点击也不触发重算 720ms
+ ✓ src/__tests__/grade-edit.test.tsx > AC2 逐维原因未填时保存按钮不可点 > 填上该维原因后启用，保存后显示接口重算分数与较调整前 1021ms
+ ✓ src/__tests__/grade-edit.test.tsx > AC2 逐维原因未填时保存按钮不可点 > 改两维只填一维原因：仍禁用；补齐第二维原因后启用 1280ms
+ ✓ src/__tests__/grade-edit.test.tsx > AC2 逐维原因未填时保存按钮不可点 > 原因只有空格时仍禁用保存 469ms
+ ✓ src/__tests__/grade-edit.test.tsx > AC2 逐维原因未填时保存按钮不可点 > 一维都没改时：只填原因也不可保存 422ms
  ✓ src/__tests__/enrichment-card.test.tsx > AC3 置信度低于 0.6 的字段行显示黄色标记 > 成功态下 3 行低置信字段带黄色行样式与低置信角标
  ✓ src/__tests__/enrichment-card.test.tsx > 来源展开与就地编辑 > 点击来源按钮展开原文片段与官网链接
- ✓ src/__tests__/enrichment-card.test.tsx > 来源展开与就地编辑 > 建议值可就地编辑，确认采纳后显示采纳结果 460ms
+ ✓ src/__tests__/enrichment-card.test.tsx > 来源展开与就地编辑 > 建议值可就地编辑，确认采纳后显示采纳结果 449ms
  ✓ src/__tests__/enrichment-card.test.tsx > 来源展开与就地编辑 > 取消勾选的行不参与采纳
  ✓ src/__tests__/visual-contract.test.ts > CSS 视觉契约：低置信黄色底与 400px 侧栏 > 低置信黄色底由 --warning-soft: #fff8e8 提供
  ✓ src/__tests__/visual-contract.test.ts > CSS 视觉契约：低置信黄色底与 400px 侧栏 > 侧栏宽度由 --panel-width: 400px 提供
 
  Test Files  4 passed (4)
       Tests  20 passed (20)
-   Start at  03:22:31
-   Duration  229.74s (transform 134.87s, setup 11.00s, collect 195.95s, tests 6.11s, environment 13.17s, prepare 811ms)
+   Start at  04:14:46
+   Duration  344.80s (transform 186.42s, setup 14.49s, collect 307.61s, tests 5.98s, environment 12.98s, prepare 920ms)
 
 # EXIT=0

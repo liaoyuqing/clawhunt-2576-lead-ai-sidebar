@@ -16,43 +16,44 @@
  ✓ src/__tests__/sidebar-states.test.tsx > 四种状态的关键视图 > 失败：展示错误原因与重试按钮
  ✓ src/__tests__/sidebar-states.test.tsx > 四种状态的关键视图 > 成功：展示补全状态、表格与分档徽标
  ✓ src/__tests__/sidebar-states.test.tsx > 四种状态的关键视图 > 部分来源缺失：展示缺失来源提示，采纳后列出被跳过字段
- ✓ src/__tests__/grade-edit.test.tsx > AC2 逐维原因未填时保存按钮不可点 > 改一维未填该维原因：保存禁用，点击也不触发重算 709ms
- ✓ src/__tests__/grade-edit.test.tsx > AC2 逐维原因未填时保存按钮不可点 > 填上该维原因后启用，保存后显示接口重算分数与较调整前 992ms
- ✓ src/__tests__/grade-edit.test.tsx > AC2 逐维原因未填时保存按钮不可点 > 改两维只填一维原因：仍禁用；补齐第二维原因后启用 1284ms
- ✓ src/__tests__/grade-edit.test.tsx > AC2 逐维原因未填时保存按钮不可点 > 原因只有空格时仍禁用保存 492ms
- ✓ src/__tests__/grade-edit.test.tsx > AC2 逐维原因未填时保存按钮不可点 > 一维都没改时：只填原因也不可保存 463ms
+ ✓ src/__tests__/grade-edit.test.tsx > AC2 逐维原因未填时保存按钮不可点 > 改一维未填该维原因：保存禁用，点击也不触发重算 720ms
+ ✓ src/__tests__/grade-edit.test.tsx > AC2 逐维原因未填时保存按钮不可点 > 填上该维原因后启用，保存后显示接口重算分数与较调整前 1021ms
+ ✓ src/__tests__/grade-edit.test.tsx > AC2 逐维原因未填时保存按钮不可点 > 改两维只填一维原因：仍禁用；补齐第二维原因后启用 1280ms
+ ✓ src/__tests__/grade-edit.test.tsx > AC2 逐维原因未填时保存按钮不可点 > 原因只有空格时仍禁用保存 469ms
+ ✓ src/__tests__/grade-edit.test.tsx > AC2 逐维原因未填时保存按钮不可点 > 一维都没改时：只填原因也不可保存 422ms
  ✓ src/__tests__/enrichment-card.test.tsx > AC3 置信度低于 0.6 的字段行显示黄色标记 > 成功态下 3 行低置信字段带黄色行样式与低置信角标
  ✓ src/__tests__/enrichment-card.test.tsx > 来源展开与就地编辑 > 点击来源按钮展开原文片段与官网链接
- ✓ src/__tests__/enrichment-card.test.tsx > 来源展开与就地编辑 > 建议值可就地编辑，确认采纳后显示采纳结果 460ms
+ ✓ src/__tests__/enrichment-card.test.tsx > 来源展开与就地编辑 > 建议值可就地编辑，确认采纳后显示采纳结果 449ms
  ✓ src/__tests__/enrichment-card.test.tsx > 来源展开与就地编辑 > 取消勾选的行不参与采纳
  ✓ src/__tests__/visual-contract.test.ts > CSS 视觉契约：低置信黄色底与 400px 侧栏 > 低置信黄色底由 --warning-soft: #fff8e8 提供
  ✓ src/__tests__/visual-contract.test.ts > CSS 视觉契约：低置信黄色底与 400px 侧栏 > 侧栏宽度由 --panel-width: 400px 提供
 
  Test Files  4 passed (4)
       Tests  20 passed (20)
-   Start at  03:22:31
-   Duration  229.74s (transform 134.87s, setup 11.00s, collect 195.95s, tests 6.11s, environment 13.17s, prepare 811ms)
+   Start at  04:14:46
+   Duration  344.80s (transform 186.42s, setup 14.49s, collect 307.61s, tests 5.98s, environment 12.98s, prepare 920ms)
 
 # EXIT=0
 
 ===== 2) npx playwright test（tests/visual，先 npm run build，脚本自起静态服务器）=====
 
-[WebServer] (node:45740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:52032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
 
-Running 8 tests using 1 worker
+Running 9 tests using 1 worker
 
-(node:50048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:54160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ok 1 tests\visual\ac-sidebar.spec.ts:16:5 › AI 初判侧栏四状态视觉契约 › processing：顶部提示可见、文案完整、侧栏 400px (865ms)
-  ok 2 tests\visual\ac-sidebar.spec.ts:16:5 › AI 初判侧栏四状态视觉契约 › success：顶部提示可见、文案完整、侧栏 400px (370ms)
-  ok 3 tests\visual\ac-sidebar.spec.ts:16:5 › AI 初判侧栏四状态视觉契约 › failure：顶部提示可见、文案完整、侧栏 400px (536ms)
-  ok 4 tests\visual\ac-sidebar.spec.ts:16:5 › AI 初判侧栏四状态视觉契约 › partial_missing_sources：顶部提示可见、文案完整、侧栏 400px (518ms)
-  ok 5 tests\visual\ac-sidebar.spec.ts:26:3 › AI 初判侧栏四状态视觉契约 › success：低置信恰好 3 行且首行黄色底，信用代码 96% 不算低置信 (740ms)
-  ok 6 tests\visual\ac-sidebar.spec.ts:34:3 › AI 初判侧栏四状态视觉契约 › partial_missing_sources：低置信仍 3 行且首行黄色底 (815ms)
-  ok 7 tests\visual\ac-sidebar.spec.ts:40:3 › AI 初判侧栏四状态视觉契约 › processing：无字段行，低置信 0 行 (569ms)
-  ok 8 tests\visual\ac-sidebar.spec.ts:45:3 › AI 初判侧栏四状态视觉契约 › failure：无字段行，低置信 0 行，错误与重试可见 (1.0s)
+  ok 1 tests\visual\ac-sidebar.spec.ts:18:5 › AI 初判侧栏四状态视觉契约 › processing：顶部提示可见、文案完整、侧栏 400px (1.2s)
+  ok 2 tests\visual\ac-sidebar.spec.ts:18:5 › AI 初判侧栏四状态视觉契约 › success：顶部提示可见、文案完整、侧栏 400px (516ms)
+  ok 3 tests\visual\ac-sidebar.spec.ts:18:5 › AI 初判侧栏四状态视觉契约 › failure：顶部提示可见、文案完整、侧栏 400px (500ms)
+  ok 4 tests\visual\ac-sidebar.spec.ts:18:5 › AI 初判侧栏四状态视觉契约 › partial_missing_sources：顶部提示可见、文案完整、侧栏 400px (572ms)
+  ok 5 tests\visual\ac-sidebar.spec.ts:28:3 › AI 初判侧栏四状态视觉契约 › 路由入参是 UUID 主键，面包屑与线索编号展示业务编号 (666ms)
+  ok 6 tests\visual\ac-sidebar.spec.ts:38:3 › AI 初判侧栏四状态视觉契约 › success：低置信恰好 3 行且首行黄色底，信用代码 96% 不算低置信 (1.1s)
+  ok 7 tests\visual\ac-sidebar.spec.ts:46:3 › AI 初判侧栏四状态视觉契约 › partial_missing_sources：低置信仍 3 行且首行黄色底 (1.1s)
+  ok 8 tests\visual\ac-sidebar.spec.ts:52:3 › AI 初判侧栏四状态视觉契约 › processing：无字段行，低置信 0 行 (597ms)
+  ok 9 tests\visual\ac-sidebar.spec.ts:57:3 › AI 初判侧栏四状态视觉契约 › failure：无字段行，低置信 0 行，错误与重试可见 (929ms)
 
-  8 passed (11.0s)
+  9 passed (13.4s)
 
 # EXIT=0

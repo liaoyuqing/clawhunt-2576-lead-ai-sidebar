@@ -1,6 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 
-const LEAD_PATH = '/workbench/leads/LEAD-2026-0187';
+const LEAD_UUID = '7c9f2a54-1b3e-4d68-9a07-5e2f8b1c3d44';
+const LEAD_PATH = '/workbench/leads/' + LEAD_UUID;
+const LEAD_CODE = 'LEAD-2026-0187';
 const DISCLAIMER = 'AI 生成内容，确认后才生效，不会自动对外发送';
 const WARNING_BG = 'rgb(255, 248, 232)';
 const STATES = ['processing', 'success', 'failure', 'partial_missing_sources'] as const;
@@ -22,6 +24,16 @@ test.describe('AI 初判侧栏四状态视觉契约', () => {
       await expect(page.getByTestId('ai-sidebar')).toHaveCSS('width', '400px');
     });
   }
+
+  test('路由入参是 UUID 主键，面包屑与线索编号展示业务编号', async ({ page }) => {
+    await openState(page, 'success');
+    expect(page.url()).toContain(LEAD_UUID);
+    const crumb = page.getByRole('navigation', { name: '面包屑' });
+    await expect(crumb).toContainText(LEAD_CODE);
+    await expect(crumb).not.toContainText(LEAD_UUID);
+    await expect(page.locator('.lead-fields')).toContainText(LEAD_CODE);
+    await expect(page.locator('.lead-fields')).not.toContainText(LEAD_UUID);
+  });
 
   test('success：低置信恰好 3 行且首行黄色底，信用代码 96% 不算低置信', async ({ page }) => {
     await openState(page, 'success');
