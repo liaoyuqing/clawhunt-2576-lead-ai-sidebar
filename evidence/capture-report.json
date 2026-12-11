@@ -1,0 +1,105 @@
+{
+  "capturedAt": "2026-12-11T14:30:38.017Z",
+  "states": [
+    {
+      "key": "processing",
+      "label": "处理中",
+      "route": "/workbench/leads/LEAD-2026-0187?state=processing",
+      "file": "evidence/state-1-processing.png",
+      "bytes": 774173,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sidebarWidth": 400,
+      "disclaimerVisible": true,
+      "disclaimerText": "!AI 生成内容，确认后才生效，不会自动对外发送",
+      "lowConfidenceRows": 0,
+      "lowConfidenceFlags": 0,
+      "lowRowBackground": [],
+      "badge": {
+        "count": 1,
+        "grade": "B",
+        "color": "rgb(0, 82, 217)",
+        "text": "B 档 · 中高意向"
+      }
+    },
+    {
+      "key": "success",
+      "label": "成功",
+      "route": "/workbench/leads/LEAD-2026-0187?state=success",
+      "file": "evidence/state-2-success.png",
+      "bytes": 867677,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sidebarWidth": 400,
+      "disclaimerVisible": true,
+      "disclaimerText": "!AI 生成内容，确认后才生效，不会自动对外发送",
+      "lowConfidenceRows": 3,
+      "lowConfidenceFlags": 3,
+      "lowRowBackground": [
+        "rgb(255, 248, 232)",
+        "rgb(255, 248, 232)",
+        "rgb(255, 248, 232)"
+      ],
+      "badge": {
+        "count": 1,
+        "grade": "B",
+        "color": "rgb(0, 82, 217)",
+        "text": "B 档 · 中高意向"
+      }
+    },
+    {
+      "key": "failure",
+      "label": "失败",
+      "route": "/workbench/leads/LEAD-2026-0187?state=failure",
+      "file": "evidence/state-3-failure.png",
+      "bytes": 774927,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sidebarWidth": 400,
+      "disclaimerVisible": true,
+      "disclaimerText": "!AI 生成内容，确认后才生效，不会自动对外发送",
+      "lowConfidenceRows": 0,
+      "lowConfidenceFlags": 0,
+      "lowRowBackground": [],
+      "badge": {
+        "count": 1,
+        "grade": "B",
+        "color": "rgb(0, 82, 217)",
+        "text": "B 档 · 中高意向"
+      }
+    },
+    {
+      "key": "partial_missing_sources",
+      "label": "部分来源缺失",
+      "route": "/workbench/leads/LEAD-2026-0187?state=partial_missing_sources",
+      "file": "evidence/state-4-partial-missing-sources.png",
+      "bytes": 901879,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sidebarWidth": 400,
+      "disclaimerVisible": true,
+      "disclaimerText": "!AI 生成内容，确认后才生效，不会自动对外发送",
+      "lowConfidenceRows": 3,
+      "lowConfidenceFlags": 3,
+      "lowRowBackground": [
+        "rgb(255, 248, 232)",
+        "rgb(255, 248, 232)",
+        "rgb(255, 248, 232)"
+      ],
+      "badge": {
+        "count": 1,
+        "grade": "B",
+        "color": "rgb(0, 82, 217)",
+        "text": "B 档 · 中高意向"
+      }
+    }
+  ]
+}

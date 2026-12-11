@@ -1,0 +1,76 @@
+:root {
+  --panel-width: 400px;
+  --line: #e7e9ee;
+  --muted: #7a7f8c;
+  --brand: #0052d9;
+  --warning-soft: #fff8e8;
+  --warning-line: #f0a020;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  background: #f3f5f9;
+  color: #1a1a1a;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+.ai-muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.route-fallback {
+  max-width: 720px;
+  margin: 80px auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.route-fallback h1 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.route-fallback code {
+  background: #f2f3f5;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin: 0 4px;
+}

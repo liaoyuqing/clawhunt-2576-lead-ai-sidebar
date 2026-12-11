@@ -1,0 +1,15 @@
+# 命令: npx vite build
+# 目录: 仓库根目录
+# 时间: 2026-12-12 01:17 (UTC+8)
+
+vite v5.4.21 building for production...
+transforming...
+✓ 3905 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.34 kB
+dist/assets/index-wtpzVvfj.css  145.76 kB │ gzip:  17.01 kB
+dist/assets/index-CBbsy5pO.js   415.91 kB │ gzip: 132.25 kB
+✓ built in 8m 50s
+
+EXIT=0

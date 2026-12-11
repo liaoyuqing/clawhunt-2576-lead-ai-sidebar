@@ -90,7 +90,7 @@ python scripts/check_screenshots.py
 | applyEnrichment | POST /api/v1/leads/{lead_id}/ai/enrichment/apply | 入参逐字段 accepted/value，响应含 applied_fields 与 skipped_fields |
 | fetchScorecard | GET /api/v1/leads/{lead_id}/ai/scorecard | 返回分数、分档、版本、六维与 missing_info、risk_flags |
 | recalculateScore | POST /api/v1/leads/{lead_id}/ai/scorecard/recalculate | 入参 changes 与 reason，后端按权重重算并回传分数 |
-| convertMissingInfo | POST /api/v1/leads/{lead_id}/todos | 由 missing_info 生成待办，返回新建待办 id |
+| convertMissingInfo | POST /api/v1/leads/{lead_id}/tasks | 由 missing_info 生成待办，返回新建待办 id |
 
 真实接入时需要补充：登录态与 org_id/site_id 透传、失败重试与幂等键、补全任务的轮询或 SSE 推进度、涉及写操作的操作人审计记录。
 
