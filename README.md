@@ -10,7 +10,7 @@
 
 ## 技术栈
 
-React 18 + TypeScript（strict）+ TDesign React 1.19；构建 Vite 5，组件测试 Vitest 2 + @testing-library/react + jsdom，截图 Playwright 1.65 无头 Chromium。
+React 18 + TypeScript（strict）+ TDesign React 1.19；构建 Vite 5，组件测试 Vitest 2 + @testing-library/react + jsdom，截图 Playwright 1.65 无头 Chromium。依赖版本由 `package-lock.json` 锁定（tdesign-react 1.19.0、@playwright/test 1.65.2、vitest 2.1.9、vite 5.4.21），复现时优先用 `npm ci`。
 
 ## 目录结构
 
@@ -31,7 +31,7 @@ React 18 + TypeScript（strict）+ TDesign React 1.19；构建 Vite 5，组件�
 ## 安装与运行
 
 ```bash
-npm install
+npm ci             # 按 package-lock.json 安装（首次或调整依赖后可用 npm install）
 npm run dev        # 本地开发服务，端口 4181
 npm run build      # 类型检查 + 生产构建到 dist
 npm run preview    # 预览构建产物，端口 4182

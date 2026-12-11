@@ -1,9 +1,10 @@
 # 命令: npx vitest run --reporter=verbose --pool=forks --maxWorkers=1 --minWorkers=1
 # 目录: 仓库根目录
 # 时间: 2026-12-12 01:04 (UTC+8)
+# 说明：原始输出的工作目录已替换为 <repo>，其余为原样输出
 
 
- RUN  v2.1.9 E:/AI接单/Clawhunt-4/delivery/work/2576/repo
+ RUN  v2.1.9 <repo>
 
  ✓ src/__tests__/sidebar-states.test.tsx > AC4 顶部「确认后才生效」提示在 4 种状态下都可见 > 状态 processing：提示条可见且文案完整
  ✓ src/__tests__/sidebar-states.test.tsx > AC4 顶部「确认后才生效」提示在 4 种状态下都可见 > 状态 success：提示条可见且文案完整
