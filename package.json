@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "shots": "node scripts/capture-states.mjs",
-    "check:shots": "python scripts/check_screenshots.py"
+    "check:shots": "python scripts/check_screenshots.py",
+    "test:visual": "playwright test"
   },
   "dependencies": {
     "react": "^18.3.1",

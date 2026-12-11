@@ -8,7 +8,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',
-    css: false,
+    include: ['src/**/*.test.{ts,tsx}'],
+    css: true,
     restoreMocks: true,
   },
 });

@@ -10,7 +10,7 @@
 
 ## 技术栈
 
-React 18 + TypeScript（strict）+ TDesign React 1.19；构建 Vite 5，组件测试 Vitest 2 + @testing-library/react + jsdom，截图 Playwright 1.65 无头 Chromium。依赖版本由 `package-lock.json` 锁定（tdesign-react 1.19.0、@playwright/test 1.65.2、vitest 2.1.9、vite 5.4.21），复现时优先用 `npm ci`。
+React 18 + TypeScript（strict）+ TDesign React 1.19；构建 Vite 5，组件测试 Vitest 2 + @testing-library/react + jsdom，截图与视觉断言 Playwright 1.65 无头 Chromium。依赖版本由 `package-lock.json` 锁定（tdesign-react 1.19.0、@playwright/test 1.65.2、vitest 2.1.9、vite 5.4.21），复现时优先用 `npm ci`。
 
 ## 目录结构
 
@@ -22,7 +22,10 @@ React 18 + TypeScript（strict）+ TDesign React 1.19；构建 Vite 5，组件�
 | src/features/lead-ai/ScorecardCard.tsx | 卡片二：线索初判 |
 | src/features/lead-ai/mock/ | 4 场景 mock 数据与 LeadAiApi 实现 |
 | src/pages/LeadDetailPage.tsx | 线索详情演示页（含场景切换条） |
-| src/__tests__/ | 组件测试（AC2 / AC3 / AC4） |
+| src/__tests__/ | 组件测试（AC2 / AC3 / AC4）与 CSS 视觉契约测试（AC3 / AC1 宽度） |
+| tests/visual/ac-sidebar.spec.ts | Playwright 视觉断言：四状态提示与 400px 宽度、低置信行数与黄色底 |
+| playwright.config.ts | 视觉测试配置：静态服务器托管 dist，端口 4182，单 worker |
+| scripts/serve-dist.mjs | 托管 dist 的轻量静态服务器（SPA 回退），供视觉测试使用 |
 | scripts/capture-states.mjs | Playwright 4 状态截图脚本 |
 | scripts/check_screenshots.py | 截图存在性与非纯色校验，生成 docs/checks/ac-states.log |
 | evidence/ | 4 状态整页截图、侧栏特写、字节级截图报告、测试与构建日志 |
@@ -37,17 +40,35 @@ npm run build      # 类型检查 + 生产构建到 dist
 npm run preview    # 预览构建产物，端口 4182
 ```
 
+视觉断言需要先构建产物并安装一次浏览器：
+
+```bash
+npm run build                     # 生成 dist，视觉测试托管 dist
+npx playwright install chromium   # 仅首次需要
+npm run test:visual               # playwright test，启动本地静态服务器并跑 8 条断言
+```
+
 演示页路由：/workbench/leads/LEAD-2026-0187?state=success。?state 支持 processing、success、failure、partial_missing_sources 四种取值，切换场景也会写回地址栏。
 
 ## 测试与校验
 
 ```bash
 npm run typecheck  # tsc --noEmit，预期退出码 0
-npm test           # vitest run，15 个用例
+npm test           # vitest run，17 个用例（4 个文件）
+npm run test:visual # playwright test，8 条视觉断言，需先 npm run build
 npm run check:shots # 截图存在性 / 尺寸 / 非纯色校验，并重写 docs/checks/ac-states.log
 ```
 
-测试输出见 evidence/test-output.txt，类型检查输出见 evidence/typecheck-output.txt，构建输出见 evidence/build-output.txt。
+测试输出见 evidence/test-output.txt，类型检查输出见 evidence/typecheck-output.txt，构建输出见 evidence/build-output.txt，视觉断言与组件测试的合订输出见 evidence/visual-test.txt。
+
+## 可复现的视觉断言
+
+视觉结论不依赖人工看图，由两层确定性断言闭环：
+
+1. **CSS 契约（纯 Node，秒级，无浏览器）**：`src/__tests__/visual-contract.test.ts` 通过 `?raw` 读取 `src/styles/global.css` 与 `src/features/lead-ai/lead-ai.css` 源码，断言 `--warning-soft: #fff8e8` 存在、`.enrich-row--low` 的背景为 `var(--warning-soft)`、`--panel-width: 400px` 存在且 `.ai-sidebar` 使用它。与 `enrichment-card.test.tsx` 的「置信度 < 0.6 才加 `enrich-row--low`」形成「阈值 → 类名 → 背景色」闭环。
+2. **真浏览器断言（Playwright）**：`tests/visual/ac-sidebar.spec.ts` 对 processing、success、failure、partial_missing_sources 四状态各打开一次演示页，断言顶部提示可见且文案完整、`ai-sidebar` 计算宽度 400px；success 与 partial_missing_sources 下 `[data-low-confidence="true"]` 恰好 3 行且首行计算背景色为 `rgb(255, 248, 232)`，processing/failure 下为 0 行；success 下信用代码（96%）行不带低置信标记。
+
+视觉测试不做 `toHaveScreenshot` 基图比对（跨机器字体渲染差异会让基图抖动），只断言 DOM 属性与计算样式，因而可离线、可重复。配置用 `scripts/serve-dist.mjs` 托管 `dist` 静态产物，端口 4182，`reuseExistingServer: true`；请保持 4182 空闲，若有遗留进程会被直接复用。
 
 ## 4 状态截图复跑
 
@@ -74,10 +95,10 @@ python scripts/check_screenshots.py
 
 | AC | 实现位置 | 证据 |
 | --- | --- | --- |
-| 4 种状态各一张截图 | scripts/capture-states.mjs | evidence/state-1..4*.png 与 evidence/sidebar-*.png；docs/checks/ac-states.log |
+| 4 种状态各一张截图 | scripts/capture-states.mjs | evidence/state-1..4*.png 与 evidence/sidebar-*.png；docs/checks/ac-states.log；tests/visual/ac-sidebar.spec.ts 断言四状态侧栏 400px 与提示可见 |
 | 未填原因时保存按钮不可点 | ScorecardCard.tsx 保存按钮 disabled 绑定原因 trim 长度 | src/__tests__/grade-edit.test.tsx 两个用例；evidence/test-output.txt |
-| 置信度低于 0.6 行显示黄色标记 | EnrichmentCard.tsx 低置信行样式与置信度徽标 | 截图 evidence/sidebar-2-success.png；unit 断言 enrich-row--low |
-| 顶部提示 4 状态都可见 | DisclaimerBar.tsx 常驻 | src/__tests__/sidebar-states.test.tsx 参数化 4 用例 |
+| 置信度低于 0.6 行显示黄色标记 | EnrichmentCard.tsx 低置信行样式与置信度徽标 | 截图 evidence/sidebar-2-success.png；unit 断言 enrich-row--low；CSS 契约与 Playwright 计算背景色断言 |
+| 顶部提示 4 状态都可见 | DisclaimerBar.tsx 常驻 | src/__tests__/sidebar-states.test.tsx 参数化 4 用例；tests/visual/ac-sidebar.spec.ts 四状态真浏览器断言 |
 
 ## mock 层与真实接口的对接点
 
@@ -99,4 +120,5 @@ python scripts/check_screenshots.py
 - 只实现侧栏及演示页，未接入真实后端、权限体系与线索详情页其余模块；补全进度用 mock 快照呈现，真实环境应由接口推送。
 - 改等级保存后的分数由 mock 按六维加权本地计算（A >= 85、B >= 70、C >= 55、D < 55），真实环境以接口返回为准；编辑态不校验「是否至少改动一维」，改动为零时仍可保存并记录原因。
 - 截图脚本需要本机可访问的预览服务地址，脚本内不写死地址；未提供地址时脚本以退出码 2 结束。
-- 只在 Chromium 无头浏览器下验证渲染，未做 Firefox/Safari 与移动端适配验证。
+- 只在 Chromium 无头浏览器下验证渲染，未做 Firefox/Safari 与移动端适配验证；视觉断言要求本机已安装 Playwright Chromium（`npx playwright install chromium`）并已 `npm run build` 生成 dist。
+- 视觉断言只检查 DOM 属性与计算样式，不对像素截图做基线比对，因此不覆盖字体与像素级差异。
