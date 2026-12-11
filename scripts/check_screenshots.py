@@ -86,7 +86,8 @@ def main():
               f"distinct={uniq}, idat={raw_len}")
 
     report = EVIDENCE / "screenshot-check.json"
-    report.write_text(json.dumps({"pass": ok, "states": results}, ensure_ascii=False, indent=2), "utf8")
+    with report.open("w", encoding="utf8", newline="\n") as fh:
+        fh.write(json.dumps({"pass": ok, "states": results}, ensure_ascii=False, indent=2) + "\n")
 
     CHECK_DIR.mkdir(parents=True, exist_ok=True)
     log = CHECK_DIR / "ac-states.log"
@@ -104,7 +105,8 @@ def main():
             f"{row['bytes']} bytes, distinct={row['distinctSampledBytes']}, "
             f"{'PASS' if row['pass'] else 'FAIL'}"
         )
-    log.write_text("\n".join(lines) + "\n", "utf8")
+    with log.open("w", encoding="utf8", newline="\n") as fh:
+        fh.write("\n".join(lines) + "\n")
     print(f"报告: {report.relative_to(ROOT)}")
     print(f"日志: {log.relative_to(ROOT)}")
     return 0 if ok else 1
